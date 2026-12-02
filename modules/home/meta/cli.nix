@@ -5,6 +5,7 @@
 
   imports = [
     ../common/bat.nix
+    ../common/claude.nix
     ../common/difi.nix
     ../common/fish.nix
     ../common/git.nix

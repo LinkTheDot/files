@@ -1,0 +1,28 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-keybindings.json",
+  "$docs": "https://code.claude.com/docs/en/keybindings",
+  "bindings": [
+    {
+      "context": "Global",
+      "bindings": {
+        "ctrl+x ctrl+x": "command:exit"
+      }
+    },
+    {
+      "context": "Chat",
+      "bindings": {
+        "ctrl+j": "scroll:lineDown",
+        "ctrl+k": "scroll:lineUp",
+        "ctrl+u": "scroll:pageUp"
+      }
+    },
+    {
+      "context": "Scroll",
+      "bindings": {
+        "ctrl+j": "scroll:lineDown",
+        "ctrl+k": "scroll:lineUp",
+        "ctrl+u": "scroll:pageUp"
+      }
+    }
+  ]
+}
