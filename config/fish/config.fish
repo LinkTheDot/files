@@ -48,11 +48,13 @@ set -gx HOMELAB_ADDRESS (ssh -G homelab | awk '$1 == "hostname" { print $2 }')
 # Disable annoying keyring popup
 set -x PKG_CONFIG_PATH $HOME/.nix-profile/lib/pkgconfig $PKG_CONFIG_PATH
 
-# botan@2 is keg-only in Homebrew; botan-sys finds it via pkg-config,
-# and the linker needs LIBRARY_PATH to locate libbotan-2.dylib at link time.
-if test -d /opt/homebrew/opt/botan@2/lib
-    set -gx PKG_CONFIG_PATH /opt/homebrew/opt/botan@2/lib/pkgconfig $PKG_CONFIG_PATH
-    set -gx LIBRARY_PATH /opt/homebrew/opt/botan@2/lib $LIBRARY_PATH
+# botan-sys finds Botan via pkg-config, and the linker needs LIBRARY_PATH to
+# locate libbotan-*.dylib at link time. Botan 3 first; botan@2 is a leftover keg.
+for botan_lib in /opt/homebrew/opt/botan@2/lib /opt/homebrew/opt/botan/lib
+    if test -d $botan_lib
+        set -gx PKG_CONFIG_PATH $botan_lib/pkgconfig $PKG_CONFIG_PATH
+        set -gx LIBRARY_PATH $botan_lib $LIBRARY_PATH
+    end
 end
 set -x PYTHON_KEYRING_BACKEND keyring.backends.null.Keyring
 
