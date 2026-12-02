@@ -54,12 +54,42 @@
           });
         });
 
+      # Pin Terraform ahead of nixpkgs. Reuses nixpkgs' build recipe (patches,
+      # completions) and only swaps the version, source and Go vendor hashes.
+      # Terraform 1.17 requires a newer Go than nixpkgs ships, so a newer Go is
+      # scoped to this one build rather than replacing the system-wide `go`.
+      terraformOverlay = (final: prev:
+        let
+          go = prev.go_1_26.overrideAttrs (old: rec {
+            version = "1.26.10";
+            src = prev.fetchurl {
+              url = "https://go.dev/dl/go${version}.src.tar.gz";
+              hash = "sha256-/WPog7ovK/ypPBZGsx6+9j4rHk0rMXyXidl2po2B828=";
+            };
+          });
+          terraformPkgs = prev.callPackage (prev.path + "/pkgs/applications/networking/cluster/terraform") {
+            buildGoModule = prev.buildGoModule.override { inherit go; };
+          };
+        in {
+          terraform = terraformPkgs.terraform_1.overrideAttrs (old: rec {
+            version = "1.17.2";
+            src = prev.fetchFromGitHub {
+              owner = "hashicorp";
+              repo = "terraform";
+              rev = "v${version}";
+              hash = "sha256-3BAhqhFJISNV4d6tFDim2lx2um/wpfOhCd8+nVtyOsk=";
+            };
+            vendorHash = "sha256-7rWT9JG/X/IAqxqDGzMXNhACZEROY+DX7NZu6d/xeCQ=";
+          });
+        });
+
       nixpkgsFor = forAllSystems (system: import nixpkgs {
         inherit system;
         config.allowUnfree = true;
         overlays = [
           nur.overlays.default
           claudeCodeBinOverlay
+          terraformOverlay
         ];
       });
 
@@ -142,7 +172,7 @@
             ./modules/machines/loonkuter/system.nix
             {
               nixpkgs.config.allowUnfree = true;
-              nixpkgs.overlays = [ nur.overlays.default claudeCodeBinOverlay ];
+              nixpkgs.overlays = [ nur.overlays.default claudeCodeBinOverlay terraformOverlay ];
             }
           ];
           specialArgs = {
