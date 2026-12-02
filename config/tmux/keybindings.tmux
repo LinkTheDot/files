@@ -50,3 +50,8 @@ unbind-key -T copy-mode-vi b ; bind-key -T copy-mode-vi b send-keys -X rectangle
 
 # Zoom tmux pane with '+' key
 bind + resize-pane -Z
+
+# Ctrl+D scrolls half a page down in Claude Code, which reserves Ctrl+D for
+# itself. Claude Code shows up as its version number (e.g. 2.1.334), so match
+# that and send PageDown; every other program still gets a real Ctrl+D.
+bind-key -n C-d if-shell -F '#{m/r:^[0-9]+\.[0-9]+\.[0-9]+$,#{pane_current_command}}' 'send-keys PageDown' 'send-keys C-d'
