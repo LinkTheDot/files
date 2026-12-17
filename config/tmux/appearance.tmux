@@ -1,7 +1,9 @@
 # vim: filetype=tmux
 #
 # statusbar
-set-option -g   status-interval 0
+# Refresh every minute: tmux-continuum saves from the status line, so with 0
+# it only saved when something else redrew the status bar.
+set-option -g   status-interval 60
 set-option -g   status-justify left
 set-option -g   status-left-length 20
 set-option -g   status-left ' #h |'

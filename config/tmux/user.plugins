@@ -7,6 +7,12 @@ set -g @plugin 'tmux-plugins/tmux-continuum'
 
 # Enable automatic restore
 set -g @continuum-restore 'on'
+set -g @continuum-save-interval '5'
+
+# Bring Claude Code panes back in their own conversations: the hook rewrites
+# them in each save to `claude --resume <id>`, which restore then relaunches.
+set -g @resurrect-hook-post-save-layout '~/.config/tmux/claude-resurrect.sh'
+set -g @resurrect-processes '"~claude --resume "'
 
 set-option -g renumber-windows on
 

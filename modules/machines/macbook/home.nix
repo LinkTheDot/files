@@ -4,6 +4,7 @@
   imports = [
     ../../home/meta/cli.nix
     ../../home/meta/gui-darwin.nix
+    ../../home/darwin/cargo-autoclean.nix
   ];
 
   home.packages = with pkgs; [ mold sccache tokei tsx ];
