@@ -23958,3 +23958,2749 @@
 
 # 2026-10-25 03:33:39.955991
 +exit
+
+# 2026-10-30 14:55:55.356101
++\f GetUser streamelements
+
+# 2026-10-30 14:56:17.622750
++select timestamp,contents from stream_message where twitch_user_id = 5328 and contents like '%tipped%'
+
+# 2026-10-30 14:56:31.642226
++select * from stream 
+
+# 2026-10-30 14:56:42.455493
++select timestamp,contents from stream_message where twitch_user_id = 5328 and stream_id = 1323 and contents like '%tipped%'
+
+# 2026-10-30 14:56:45.768447
++select timestamp,contents from stream_message where twitch_user_id = 5328 and stream_id = 1323 and contents like '%tipped%'\G
+
+# 2026-10-30 14:57:35.156217
++select * from stream_message where twitch_user_id = `GetUserIdFromLogin`('40_delta') and contents like '%Cheer%'
+
+# 2026-10-30 14:57:47.521938
++select * from stream_message where twitch_user_id = `GetUserIdFromLogin`('40_delta') and stream_id = 1323 and contents like '%Cheer%'
+
+# 2026-10-30 14:58:32.142096
++select timestamp,contents from stream_message where twitch_user_id = 5328 and contents like '%tipped%'
+
+# 2026-10-30 14:58:35.880624
++select timestamp,contents from stream_message where twitch_user_id = 5328 and stream_id = 1323 and contents like '%tipped%'\G
+
+# 2026-10-30 15:44:34.864624
++select count(*) from donation_event where stream_id = 1323 where amount >= 50 and event_type = "streamlabs_donation"
+
+# 2026-10-30 15:44:39.148771
++show columns from donation_event 
+
+# 2026-10-30 15:44:57.309935
++select count(*) from donation_event where stream_id = 1323 and amount >= 50 and event_type = "streamlabs_donation"
+
+# 2026-10-30 15:45:06.690714
++select count(*) as over_50 from donation_event where stream_id = 1323 and amount >= 50 and event_type = "streamlabs_donation"
+
+# 2026-10-30 15:45:15.454041
++select count(*) as "50+" from donation_event where stream_id = 1323 and amount >= 50 and event_type = "streamlabs_donation"
+
+# 2026-10-30 15:48:25.027643
++select count(distinct donator_twitch_user_id) as "50+"
++from donation_event
++where stream_id = 1323
++  and amount >= 50
++  and event_type = 'streamlabs_donation'
+
+# 2026-10-30 15:57:58.663610
++select count(*) as "50+"
++from (
++  select donator_twitch_user_id
++  from donation_event
++  where stream_id = 1323
++    and event_type = 'streamlabs_donation'
++  group by donator_twitch_user_id
++  having sum(amount) >= 50
++) t
+
+# 2026-10-30 15:58:51.113467
++select timestamp,contents from stream_message where twitch_user_id = 5328 and stream_id = 1323 and contents like '%tipped%'\G
+
+# 2026-10-30 16:02:22.236521
++select timestamp,contents from stream_message where twitch_user_id = 5328 and stream_id = 1323 and contents like '%tipped%' and amount >= 50\G
+
+# 2026-10-30 16:02:31.108465
++select timestamp,contents from stream_message where twitch_user_id = 5328 and stream_id = 1323 and contents like '%tipped%50'\G
+
+# 2026-10-30 16:02:33.650330
++select timestamp,contents from stream_message where twitch_user_id = 5328 and stream_id = 1323 and contents like '%tipped%50%'\G
+
+# 2026-10-31 03:30:06.507724
++exit
+
+# 2026-11-03 13:57:39.958310
++select * from donation_event where donator_twitch_user_id = 3
+
+# 2026-11-03 13:57:51.297775
++select * from donation_event where donation_receiver_twitch_user_id = 1
+
+# 2026-11-03 13:58:35.537778
++select login_name,timestamp,amount from donation_event join twitch_user tu on tu.id = donator_twitch_user_id where donation_receiver_twitch_user_id = 1
+
+# 2026-11-03 13:58:58.522675
++select * from stream
+
+# 2026-11-03 14:00:59.819981
++select login_name,timestamp,amount from donation_event join twitch_user tu on tu.id = donator_twitch_user_id where donation_receiver_twitch_user_id = 1 and stream_id = 1341
+
+# 2026-11-03 14:04:56.555492
++\f GetUser Chris
+
+# 2026-11-03 14:05:00.501894
++\f GetUser Chrispy
+
+# 2026-11-03 14:10:42.292405
++select * from stream_message where contents like '%laundry finished%'
+
+# 2026-11-03 14:11:12.449063
++select * from stream_message where twitch_user_id = 3 and contents like '%laundry done%'
+
+# 2026-11-03 14:11:17.899936
++select * from stream_message where twitch_user_id = 3 and contents like '%laundry%'
+
+# 2026-11-03 14:11:30.677366
++select * from stream_message where twitch_user_id = 3 and contents like '%laundary%'
+
+# 2026-11-03 14:12:05.986870
++select * from donation_event where donator_twitch_user_id = 66578
+
+# 2026-11-03 14:12:24.512816
++select login_name,timestamp,amount from donation_event join twitch_user tu on tu.id = donator_twitch_user_id where donation_receiver_twitch_user_id = 1 and stream_id = 1341
+
+# 2026-11-03 15:26:13.290430
++exit
+
+# 2026-11-03 18:53:48.241613
++select * from stream where twitch_user_id = 1
+
+# 2026-11-03 18:54:07.677380
++select * from stream_message where id = 1341 and contents like '%1,000%'
+
+# 2026-11-03 18:54:13.283456
++select * from stream_message where id = 1341 and contents like '%1000%'
+
+# 2026-11-03 18:54:15.097474
++select * from stream_message where id = 1341 and contents like '%1k%'
+
+# 2026-11-03 18:54:22.453801
++select * from stream_message where id = 1341 and contents like '000'
+
+# 2026-11-03 18:54:30.337346
++select * from stream_message where id = 1341 and contents like '@linkthedot'
+
+# 2026-11-03 18:54:34.159227
++select * from stream_message where id = 1341
+
+# 2026-11-03 18:54:38.664677
++select * from stream where twitch_user_id = 1
+
+# 2026-11-03 18:54:44.601818
++select * from stream_message where id = 1341
+
+# 2026-11-03 18:55:35.807437
++select * from stream_message where channel_id = 1 order by timestamp desc limit 100
+
+# 2026-11-03 20:17:45.919811
++select * from stream_message where channel_id = 1 order by timestamp desc limit 100\G
+
+# 2026-11-03 20:22:18.429741
++select * from stream_message where id = 1341
+
+# 2026-11-03 20:22:33.700615
++select * from stream_message where stream_id = 1341
+
+# 2026-11-03 20:22:46.820952
++select * from stream_message where stream_id = 1341 and contents like '@linkthedot'
+
+# 2026-11-03 20:22:49.375547
++select * from stream_message where stream_id = 1341 and contents like 'linkthedot'
+
+# 2026-11-03 20:22:56.995433
++select * from stream_message where stream_id = 1341 and contents like '1000'
+
+# 2026-11-03 20:22:59.710670
++select * from stream_message where stream_id = 1341 and contents like '1%000'
+
+# 2026-11-03 20:23:01.861355
++select * from stream_message where stream_id = 1341 and contents like '1%'
+
+# 2026-11-03 20:23:04.407489
++select * from stream_message where stream_id = 1341 and contents like '1k'
+
+# 2026-11-03 20:23:10.693552
++select * from stream_message where stream_id = 1341 and contents like '@linkthedot%'
+
+# 2026-11-03 20:24:40.662607
++select * from stream_message where stream_id = 1341 and twitch_user_id = 3 and contents = ':33'
+
+# 2026-11-03 20:25:20.500595
++select start_timestamp from stream where id = 1341
+
+# 2026-11-03 20:25:36.164642
++select * from stream_message where stream_id = 1341 and twitch_user_id = 3 and contents like '%$20,000%'
+
+# 2026-11-03 20:25:55.160080
++select * from stream_message where stream_id = 1341 and twitch_user_id = 3 and contents like '%Myax%'
+
+# 2026-11-03 20:27:56.221592
++select login_name,timestamp,amount from donation_event join twitch_user tu on tu.id = donator_twitch_user_id where donation_receiver_twitch_user_id = 1 and stream_id = 1341
+
+# 2026-11-03 21:05:59.857905
++select login_name,timestamp,amount,event_type from donation_event join twitch_user tu on tu.id = donator_twitch_user_id where donation_receiver_twitch_user_id = 1 and stream_id = 1341
+
+# 2026-11-03 22:33:16.372735
++select * from stream_message where stream_id = 1341 and twitch_user_id = `GetUserIdFromLogin`('galaxianneko') and contents like '%Cheer%'
+
+# 2026-11-04 01:11:47.207999
++select * from donation_event where stream_id = 1341
+
+# 2026-11-04 01:12:40.486965
++select * from stream_message where stream_id = 1341 and twitch_user_id = 3 and contents like '%chaos wheel%'
+
+# 2026-11-04 02:55:27.296798
++exit
+
+# 2026-11-05 22:25:28.511202
++SELECT
++	IF(GROUPING(event_type), 'total', event_type) AS donation_type,
++	SUM(
++		CASE
++			WHEN event_type = 'bits' THEN amount / 100
++			WHEN event_type = 'gift_subs' THEN amount * 4.2
++			WHEN event_type = 'streamlabs_donation' THEN amount * 1.35
++		END
++	) AS total
++FROM donation_event
++WHERE donation_receiver_twitch_user_id = 1
++	AND stream_id = 1323
++	AND event_type IN ('bits', 'gift_subs', 'streamlabs_donation')
++GROUP BY event_type WITH ROLLUP
++ORDER BY GROUPING(event_type) DESC, donation_type
+
+# 2026-11-05 22:25:37.542108
++SELECT
++	SUM(CASE
++		WHEN event_type = 'bits' THEN amount / 100
++		WHEN event_type = 'gift_subs' THEN amount * 4.2
++		WHEN event_type = 'streamlabs_donation' THEN amount * 1.35
++		ELSE 0
++	END) AS total,
++	SUM(CASE WHEN event_type = 'bits' THEN amount / 100 ELSE 0 END) AS bits,
++	SUM(CASE WHEN event_type = 'gift_subs' THEN amount * 4.2 ELSE 0 END) AS gift_subs,
++	SUM(CASE WHEN event_type = 'streamlabs_donation' THEN amount * 1.35 ELSE 0 END) AS streamlabs_donation
++FROM donation_event
++WHERE donation_receiver_twitch_user_id = 1
++	AND stream_id = 1323
+
+# 2026-11-05 22:25:56.632366
++select count(distinct donator_twitch_user_id) as "50+"
++from donation_event
++where stream_id = 1323
++  and amount >= 50
++  and event_type = 'streamlabs_donation'
+
+# 2026-11-05 22:26:51.643489
++SET @gbp_usd := 1.3381;
++
++SELECT
++    u.display_name,
++    ROUND(SUM(
++        CASE e.event_type
++            WHEN 'bits' THEN e.amount * 0.01
++            WHEN 'streamlabs_donation' THEN e.amount * @gbp_usd
++            WHEN 'gift_subs' THEN e.amount * CASE
++                WHEN e.subscription_tier IN (1, 1000) THEN 6
++                WHEN e.subscription_tier IN (2, 2000) THEN 10
++                WHEN e.subscription_tier IN (3, 3000) THEN 25
++            END
++        END
++    ), 2) AS total_usd
++FROM donation_event e
++JOIN twitch_user u ON u.id = e.donator_twitch_user_id
++WHERE e.donation_receiver_twitch_user_id = 1
++  AND e.`timestamp` >= '2026-01-01'
++  AND e.`timestamp` < '2027-01-01'
++GROUP BY u.id, u.display_name
++ORDER BY total_usd DESC
++LIMIT 30;
+
+# 2026-11-05 22:27:00.228728
++SET @gbp_usd := 1.3381;
++
++SELECT
++    u.display_name,
++    ROUND(SUM(
++        CASE e.event_type
++            WHEN 'bits' THEN e.amount * 0.01
++            WHEN 'streamlabs_donation' THEN e.amount * @gbp_usd
++            WHEN 'gift_subs' THEN e.amount * CASE
++                WHEN e.subscription_tier IN (1, 1000) THEN 6
++                WHEN e.subscription_tier IN (2, 2000) THEN 10
++                WHEN e.subscription_tier IN (3, 3000) THEN 25
++            END
++        END
++    ), 2) AS total_usd
++FROM donation_event e
++JOIN twitch_user u ON u.id = e.donator_twitch_user_id
++WHERE e.donation_receiver_twitch_user_id = 1
++  AND e.`timestamp` >= '2025-01-01'
++  AND e.`timestamp` < '2027-01-01'
++GROUP BY u.id, u.display_name
++ORDER BY total_usd DESC
++LIMIT 30;
+
+# 2026-11-05 22:28:02.189683
++SET @gbp_usd := 1.3381;
++
++WITH totals AS (
++    SELECT
++        u.display_name,
++        SUM(
++            CASE e.event_type
++                WHEN 'bits' THEN e.amount * 0.01
++                WHEN 'streamlabs_donation' THEN e.amount * @gbp_usd
++                WHEN 'gift_subs' THEN e.amount * CASE
++                    WHEN e.subscription_tier IN (1, 1000) THEN 6
++                    WHEN e.subscription_tier IN (2, 2000) THEN 10
++                    WHEN e.subscription_tier IN (3, 3000) THEN 25
++                END
++            END
++        ) AS total_usd
++    FROM donation_event e
++    JOIN twitch_user u ON u.id = e.donator_twitch_user_id
++    WHERE e.donation_receiver_twitch_user_id = 1
++      AND e.`timestamp` >= '2026-01-01'
++      AND e.`timestamp` < '2027-01-01'
++    GROUP BY u.id, u.display_name
++)
++SELECT
++    ROW_NUMBER() OVER (ORDER BY total_usd DESC) AS `rank`,
++    display_name,
++    ROUND(total_usd, 2) AS total_usd
++FROM totals
++ORDER BY `rank`
++LIMIT 30;
+
+# 2026-11-05 22:28:45.651583
++\e
+
+# 2026-11-05 22:28:49.744185
++SET @gbp_usd := 1.3381;
++
++WITH totals AS (
++    SELECT
++        u.display_name,
++        SUM(
++            CASE e.event_type
++                WHEN 'bits' THEN e.amount * 0.01
++                WHEN 'streamlabs_donation' THEN e.amount * @gbp_usd
++                WHEN 'gift_subs' THEN e.amount * CASE
++                    WHEN e.subscription_tier IN (1, 1000) THEN 6
++                    WHEN e.subscription_tier IN (2, 2000) THEN 10
++                    WHEN e.subscription_tier IN (3, 3000) THEN 25
++                END
++            END
++        ) AS total_usd
++    FROM donation_event e
++    JOIN twitch_user u ON u.id = e.donator_twitch_user_id
++    WHERE e.donation_receiver_twitch_user_id = 1
++    GROUP BY u.id, u.display_name
++)
++SELECT
++    ROW_NUMBER() OVER (ORDER BY total_usd DESC) AS `rank`,
++    display_name,
++    ROUND(total_usd, 2) AS total_usd
++FROM totals
++ORDER BY `rank`
++LIMIT 30;
+
+# 2026-11-06 03:57:00.935011
++exit
+
+# 2026-11-06 19:01:41.068219
++\f GetUser rovaxn
+
+# 2026-11-06 19:01:50.531688
++select * from donation_event where donator_twitch_user_id = 1276
+
+# 2026-11-06 19:02:09.065078
++select timestamp,event_type,amount from donation_event where donator_twitch_user_id = 1276
+
+# 2026-11-06 19:02:19.910897
++select timestamp,event_type,amount from donation_event where donator_twitch_user_id = 1276 order by event_type
+
+# 2026-11-06 20:21:38.638123
++\f GetUser dandere
+
+# 2026-11-07 00:13:20.741223
++SET @gbp_usd := 1.3381;
++
++WITH totals AS (
++    SELECT
++        u.display_name,
++        SUM(
++            CASE e.event_type
++                WHEN 'bits' THEN e.amount * 0.01
++                WHEN 'streamlabs_donation' THEN e.amount * @gbp_usd
++                WHEN 'gift_subs' THEN e.amount * CASE
++                    WHEN e.subscription_tier IN (1, 1000) THEN 6
++                    WHEN e.subscription_tier IN (2, 2000) THEN 10
++                    WHEN e.subscription_tier IN (3, 3000) THEN 25
++                END
++            END
++        ) AS total_usd
++    FROM donation_event e
++    JOIN twitch_user u ON u.id = e.donator_twitch_user_id
++    WHERE e.donation_receiver_twitch_user_id = 1
++    GROUP BY u.id, u.display_name
++)
++SELECT
++    ROW_NUMBER() OVER (ORDER BY total_usd DESC) AS `rank`,
++    display_name,
++    ROUND(total_usd, 2) AS total_usd
++FROM totals
++ORDER BY `rank`
++LIMIT 30;
+
+# 2026-11-07 00:45:21.048961
++select timestamp,event_type,amount from donation_event where donator_twitch_user_id = 1276
+
+# 2026-11-07 00:58:23.800525
++\f GetUser joe_b
+
+# 2026-11-07 00:58:32.025413
++select * from donation_event where donator_twitch_user_id = 4129
+
+# 2026-11-07 01:47:24.503254
++exit
+
+# 2026-11-08 02:19:57.442757
++SET @gbp_usd := 1.3381;
++SET @donor := 'LinkTheDot';
++
++WITH totals AS (
++    SELECT
++        u.id AS user_id,
++        u.display_name,
++        SUM(
++            CASE e.event_type
++                WHEN 'bits' THEN e.amount * 0.01
++                WHEN 'streamlabs_donation' THEN e.amount * @gbp_usd
++                WHEN 'gift_subs' THEN e.amount * CASE
++                    WHEN e.subscription_tier IN (1, 1000) THEN 6
++                    WHEN e.subscription_tier IN (2, 2000) THEN 10
++                    WHEN e.subscription_tier IN (3, 3000) THEN 25
++                END
++            END
++        ) AS total_usd
++    FROM donation_event e
++    JOIN twitch_user u ON u.id = e.donator_twitch_user_id
++    WHERE e.donation_receiver_twitch_user_id = 1
++      AND e.`timestamp` >= '2026-01-01'
++      AND e.`timestamp` < '2027-01-01'
++    GROUP BY u.id, u.display_name
++),
++ranked AS (
++    SELECT
++        ROW_NUMBER() OVER (ORDER BY total_usd DESC) AS `rank`,
++        display_name,
++        total_usd
++    FROM totals
++)
++SELECT `rank`, display_name, ROUND(total_usd, 2) AS total_usd
++FROM ranked
++WHERE display_name = @donor;
+
+# 2026-11-08 04:12:57.684284
++exit
+
+# 2026-11-08 17:12:53.723236
++select * from stream_message where channel_id = 1 and contents like '%shoe size%'
+
+# 2026-11-08 17:16:34.733584
++select sm.id,timestamp,contents,login_name from stream_message sm join twitch_user tu on tu.id = sm.twitch_user_id where channel_id = 1 and contents like '%shoe size%'
+
+# 2026-11-08 19:09:45.757276
++exit
+
+# 2026-11-11 23:06:52.462437
++\f GetUser menya
+
+# 2026-11-11 23:07:02.798161
++select * from stream_message where channel_id = 95331
+
+# 2026-11-12 02:18:46.595790
++exit
+
+# 2026-11-15 02:12:17.017606
++show database 
+
+# 2026-11-15 02:12:18.204038
++show databases
+
+# 2026-11-15 02:12:20.890629
++exit
+
+# 2026-11-15 02:12:35.227277
++show databases
+
+# 2026-11-15 02:12:40.628142
++use groceries
+
+# 2026-11-15 02:12:43.329106
++show tables
+
+# 2026-11-15 02:12:44.554042
++exit
+
+# 2026-11-15 02:14:14.318552
++create database groceries
+
+# 2026-11-15 02:14:15.509121
++exit
+
+# 2026-11-15 13:44:23.877081
++delete groceries
+
+# 2026-11-15 13:44:31.825522
++delete database groceries
+
+# 2026-11-15 13:44:45.406657
++DROP DATABASE groceries
+
+# 2026-11-15 13:44:50.757724
++create database emptor
+
+# 2026-11-15 13:44:53.184188
++exit
+
+# 2026-11-15 13:44:59.293944
++drop database groceries
+
+# 2026-11-15 13:45:02.281658
++create database emptor
+
+# 2026-11-15 13:45:03.616596
++exit
+
+# 2026-11-15 15:51:18.353708
++\f GetUser zman
+
+# 2026-11-15 17:19:17.713490
++exit
+
+# 2026-11-20 13:05:27.107545
++select * from emote where name = "Smile"
+
+# 2026-11-20 13:09:28.686427
++exit
+
+# 2026-11-20 16:09:14.788915
++select * from stream_message where channel_id = 1 and contents like '%parasocial%'
+
+# 2026-11-20 18:39:35.181597
++\f GetUser fireneko
+
+# 2026-11-20 18:40:18.039332
++select * from stream_message where channel_id is not 1 and twitch_user_id = 8756
+
+# 2026-11-20 18:40:21.305088
++select * from stream_message where channel_id not 1 and twitch_user_id = 8756
+
+# 2026-11-20 18:40:23.211280
++select * from stream_message where channel_id not = 1 and twitch_user_id = 8756
+
+# 2026-11-20 18:40:26.561337
++select * from stream_message where channel_id != 1 and twitch_user_id = 8756
+
+# 2026-11-20 18:40:30.608683
++select * from stream_message where channel_id = 1 and twitch_user_id = 8756
+
+# 2026-11-20 18:41:28.227133
++select * from stream_message where channel_id = 1 and twitch_user_id = 8756 order by timestamp
+
+# 2026-11-20 18:41:51.269295
++select * from donation_event where channel_id = 1 and donator_twitch_user_id = 8756 order by timestamp
+
+# 2026-11-20 18:42:00.142950
++select * from donation_event where  donator_twitch_user_id = 8756 order by timestamp
+
+# 2026-11-20 18:47:03.551614
++select sum(*) from donation_event where  donator_twitch_user_id = 8756 order by timestamp
+
+# 2026-11-20 18:47:08.457606
++select sum(amount) from donation_event where  donator_twitch_user_id = 8756 order by timestamp
+
+# 2026-11-20 21:11:17.727190
++exit
+
+# 2026-11-23 01:03:49.292652
++\f GetUser Paul
+
+# 2026-11-23 01:04:03.697348
++\f GetUser mishies
+
+# 2026-11-23 01:04:04.804736
++\f GetUser mishie
+
+# 2026-11-23 01:04:37.801728
++select id,timestamp,contents from stream_message where channel_id = 1174 and twitch_user_id = 195 
+
+# 2026-11-23 01:04:55.492733
++select count(*) from stream_message where channel_id = 1174 and twitch_user_id = 195 
+
+# 2026-11-23 01:05:02.672648
++select count(*) from stream_message where channel_id in (1, 2) and twitch_user_id = 195 
+
+# 2026-11-23 01:05:38.216301
++select count(*) from stream_message where channel_id in (1, 2) and twitch_user_id = 195 and timestamp >= "2026-10-01"
+
+# 2026-11-23 01:05:46.333115
++select count(*) from stream_message where channel_id in (1174) and twitch_user_id = 195 and timestamp >= "2026-10-01"
+
+# 2026-11-23 01:13:46.130952
++exit
+
+# 2026-11-23 02:12:38.287990
++show table twitch_user
+
+# 2026-11-23 02:12:45.807785
++show columns from twitch_user
+
+# 2026-11-23 02:12:53.009887
++show columns from stream_message
+
+# 2026-11-23 02:13:53.164240
++show columns from stream
+
+# 2026-11-23 02:15:07.592038
++SET @user = 'some_user_login';
++SET @channel = 'some_channel_login';
++
++SELECT
++    s.start_timestamp AS stream_start_timestamp,
++    SUM(sm.twitch_user_id = u.id) AS user_messages,
++    COUNT(*) AS total_messages,
++    ROUND(100 * SUM(sm.twitch_user_id = u.id) / COUNT(*), 4) AS pct_messages
++FROM stream s
++JOIN twitch_user c ON c.id = s.twitch_user_id
++JOIN stream_message sm ON sm.stream_id = s.id
++JOIN twitch_user u ON u.login_name = @user
++WHERE c.login_name = @channel
++GROUP BY s.id, s.start_timestamp
++ORDER BY s.start_timestamp;
+
+# 2026-11-23 02:15:09.018920
++\e
+
+# 2026-11-23 02:15:17.027775
++\f GetUser neosky
+
+# 2026-11-23 02:15:32.093886
++SET @user = 'some_user_login';
++SET @channel = 'some_channel_login';
++
++SELECT
++    s.start_timestamp AS stream_start_timestamp,
++    SUM(sm.twitch_user_id = u.id) AS user_messages,
++    COUNT(*) AS total_messages,
++    ROUND(100 * SUM(sm.twitch_user_id = u.id) / COUNT(*), 4) AS pct_messages
++FROM stream s
++JOIN twitch_user c ON c.id = s.twitch_user_id
++JOIN stream_message sm ON sm.stream_id = s.id
++JOIN twitch_user u ON u.login_name = @user
++WHERE c.login_name = @channel
++GROUP BY s.id, s.start_timestamp
++ORDER BY s.start_timestamp;
+
+# 2026-11-23 02:15:35.518728
++\e
+
+# 2026-11-23 02:15:43.246250
++SET @user = 'neosky812';
++SET @channel = 'fallenshadow';
++
++SELECT
++    s.start_timestamp AS stream_start_timestamp,
++    SUM(sm.twitch_user_id = u.id) AS user_messages,
++    COUNT(*) AS total_messages,
++    ROUND(100 * SUM(sm.twitch_user_id = u.id) / COUNT(*), 4) AS pct_messages
++FROM stream s
++JOIN twitch_user c ON c.id = s.twitch_user_id
++JOIN stream_message sm ON sm.stream_id = s.id
++JOIN twitch_user u ON u.login_name = @user
++WHERE c.login_name = @channel
++GROUP BY s.id, s.start_timestamp
++ORDER BY s.start_timestamp;
+
+# 2026-11-23 02:31:59.837353
++tee neosky.txt
+
+# 2026-11-23 02:32:01.515083
++SET @user = 'neosky812';
++SET @channel = 'fallenshadow';
++
++SELECT
++    s.start_timestamp AS stream_start_timestamp,
++    SUM(sm.twitch_user_id = u.id) AS user_messages,
++    COUNT(*) AS total_messages,
++    ROUND(100 * SUM(sm.twitch_user_id = u.id) / COUNT(*), 4) AS pct_messages
++FROM stream s
++JOIN twitch_user c ON c.id = s.twitch_user_id
++JOIN stream_message sm ON sm.stream_id = s.id
++JOIN twitch_user u ON u.login_name = @user
++WHERE c.login_name = @channel
++GROUP BY s.id, s.start_timestamp
++ORDER BY s.start_timestamp;
+
+# 2026-11-23 02:35:11.239042
++notee
+
+# 2026-11-23 04:15:42.844469
++exit
+
+# 2026-11-23 22:46:44.865129
++show columns from donation_event
+
+# 2026-11-23 22:46:49.164542
++show columns from twitch_user
+
+# 2026-11-23 22:49:12.417996
++SET @gbp_to_usd = <rate>;
++SET @donator_login = '<donator_login_name>';
++SET @receiver_login = '<channel_login_name>';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(AVG(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS avg_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN
+
+# 2026-11-23 22:49:13.699701
++\e
+
+# 2026-11-23 22:49:28.363804
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(AVG(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS avg_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN
+
+# 2026-11-23 22:49:32.631729
++\e
+
+# 2026-11-23 22:49:44.942557
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(AVG(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS avg_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month, donor.display_name, receiver.display_name
++ORDER BY month;
+
+# 2026-11-23 22:49:50.600765
++\e
+
+# 2026-11-23 22:50:00.329827
++SET @gbp_to_usd = 0.77;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(AVG(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS avg_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month, donor.display_name, receiver.display_name
++ORDER BY month;
+
+# 2026-11-23 22:50:04.471873
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(AVG(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS avg_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month, donor.display_name, receiver.display_name
++ORDER BY month;
+
+# 2026-11-23 22:50:42.457216
++select * from donation_event where donator_twitch_user_id = 4
+
+# 2026-11-23 22:50:43.948750
++select * from donation_event where donator_twitch_user_id = 3
+
+# 2026-11-23 22:51:08.310892
++select * from donation_event where amount = 1000 and event_type = "streamlabs_donation"
+
+# 2026-11-23 22:51:19.206923
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(AVG(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS avg_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month, donor.display_name, receiver.display_name
++ORDER BY month;
+
+# 2026-11-23 22:51:31.409775
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  d.event_type,
++  COUNT(*) AS events,
++  SUM(d.amount) AS raw_sum,
++  AVG(d.amount) AS raw_avg,
++  MIN(d.amount) AS raw_min,
++  MAX(d.amount) AS raw_max,
++  @gbp_to_usd AS rate
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month, d.event_type
++ORDER BY month, d.event_type;
+
+# 2026-11-23 22:52:01.878809
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(AVG(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS avg_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month, donor.display_name, receiver.display_name
++ORDER BY month;
+
+# 2026-11-23 22:52:02.892647
++\e
+
+# 2026-11-23 22:52:05.994807
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month, donor.display_name, receiver.display_name
++ORDER BY month;
+
+# 2026-11-24 02:06:48.160485
++exit
+
+# 2026-11-24 16:19:44.037467
++\f GetUser orpheus
+
+# 2026-11-24 16:19:52.233325
++\f GetUser orpheus101\
+
+# 2026-11-24 16:19:53.413271
++\f GetUser orpheus101
+
+# 2026-11-24 16:20:15.151077
++select * from stream_message where twitch_user_id = 56 order by timestamp desc limit 40
+
+# 2026-11-24 16:22:06.620840
++select * from twitch_user order by id limit 50
+
+# 2026-11-24 16:26:23.991077
++\f GetUser orpheus101
+
+# 2026-11-24 16:26:40.610282
++select * from subscription_event where subscriber_twitch_user_id = 56 
+
+# 2026-11-24 16:26:51.169207
++select * from subscription_event where subscriber_twitch_user_id = 22630
+
+# 2026-11-24 16:28:16.702185
++\f GetUser sylux
+
+# 2026-11-24 16:29:07.184167
++select sm.id,timestamp,c.login_name,contents from stream_message sm join twitch_user c on c.id = sm.channel_id where twitch_user_id = 178 order by timestamp desc 
+
+# 2026-11-24 16:29:16.659114
++tee sylux.txt
+
+# 2026-11-24 16:29:17.800192
++select sm.id,timestamp,c.login_name,contents from stream_message sm join twitch_user c on c.id = sm.channel_id where twitch_user_id = 178 order by timestamp desc 
+
+# 2026-11-24 16:29:21.960107
++notee
+
+# 2026-11-24 16:41:22.995164
++exit
+
+# 2026-11-24 19:32:17.699598
++\f GetUser dog_jacob7575
+
+# 2026-11-24 19:32:29.069861
++select * from stream_message where twitch_user_id = 96629
+
+# 2026-11-24 20:27:59.190936
++exit
+
+# 2026-11-25 12:50:42.424434
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'weeabo_paul';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  donor.display_name AS donator,
++  receiver.display_name AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month, donor.display_name, receiver.display_name
++ORDER BY month;
+
+# 2026-11-25 12:50:53.620310
++\e
+
+# 2026-11-25 12:51:48.859039
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'weeabo_paul';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  MAX(donor.display_name) AS donator,
++  MAX(receiver.display_name) AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month WITH ROLLUP
++ORDER BY GROUPING(month), month;
+
+# 2026-11-25 12:52:06.751125
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  MAX(donor.display_name) AS donator,
++  MAX(receiver.display_name) AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month WITH ROLLUP
++ORDER BY GROUPING(month), month;
+
+# 2026-11-25 12:52:26.682612
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'delphantesis';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  MAX(donor.display_name) AS donator,
++  MAX(receiver.display_name) AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month WITH ROLLUP
++ORDER BY GROUPING(month), month;
+
+# 2026-11-25 12:52:34.726081
++\f GetUser Delph
+
+# 2026-11-25 12:52:44.984000
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'delphantasist';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  MAX(donor.display_name) AS donator,
++  MAX(receiver.display_name) AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month WITH ROLLUP
++ORDER BY GROUPING(month), month;
+
+# 2026-11-25 12:53:06.172206
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'delphantasist';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  MAX(donor.display_name) AS donator,
++  MAX(receiver.display_name) AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month WITH ROLLUP
++ORDER BY GROUPING(month), month;
+
+# 2026-11-25 12:53:15.029989
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'linkthedot';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  MAX(donor.display_name) AS donator,
++  MAX(receiver.display_name) AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month WITH ROLLUP
++ORDER BY GROUPING(month), month;
+
+# 2026-11-25 13:03:50.627412
++SET @gbp_to_usd = 1.30;
++SET @donator_login = 'cordiesd1e';
++SET @receiver_login = 'fallenshadow';
++
++SELECT
++  DATE_FORMAT(d.timestamp, '%Y-%m') AS month,
++  MAX(donor.display_name) AS donator,
++  MAX(receiver.display_name) AS channel,
++  COUNT(*) AS donation_count,
++  ROUND(SUM(
++    CASE d.event_type
++      WHEN 'bits' THEN d.amount * 0.01
++      WHEN 'gift_subs' THEN d.amount * 6 * 0.7
++      WHEN 'streamlabs_donation' THEN d.amount * @gbp_to_usd
++    END
++  ), 2) AS total_usd
++FROM donation_event d
++JOIN twitch_user donor ON donor.id = d.donator_twitch_user_id
++JOIN twitch_user receiver ON receiver.id = d.donation_receiver_twitch_user_id
++WHERE donor.login_name = @donator_login
++  AND receiver.login_name = @receiver_login
++GROUP BY month WITH ROLLUP
++ORDER BY GROUPING(month), month;
+
+# 2026-11-25 14:40:12.343752
++\f GetUser libra
+
+# 2026-11-25 14:40:28.922365
++select * from gift_sub_recipient gsr join donation_event de on gsr.donation_event_id = de.id where gift_sub_recipient = 91338
+
+# 2026-11-25 14:40:51.491314
++how column from gift_sub_recipient
+
+# 2026-11-25 14:41:10.403473
++show column from gift_sub_recipient
+
+# 2026-11-25 14:41:14.443817
++show tables
+
+# 2026-11-25 14:41:28.193193
++show columns from gift_sub_recipient
+
+# 2026-11-25 14:41:47.469612
++select * from gift_sub_recipient where twitch_user_id =93122 
+
+# 2026-11-25 14:41:49.306175
++select * from gift_sub_recipient where twitch_user_id = 93122 
+
+# 2026-11-25 14:43:48.973284
++exit
+
+# 2026-11-25 17:04:41.284897
++\f GetUser Neosky
+
+# 2026-11-25 17:07:04.971883
++select * from stream_message where twitch_user_id = 28 order by timestamp limit 50
+
+# 2026-11-25 17:07:08.163921
++select * from stream_message where twitch_user_id = 28 order by timestamp limit 50 desc
+
+# 2026-11-25 17:07:25.839064
++\e
+
+# 2026-11-25 17:07:40.459086
++select 
++* 
++from stream_message 
++where twitch_user_id = 28 
++order by timestamp
++desc
++limit 50
+
+# 2026-11-25 17:09:00.358958
++select * from stream where twitch_user_id = 1 order by start_timestamp desc limit 1
+
+# 2026-11-25 21:00:56.510728
++\f GetUser Rovaxn
+
+# 2026-11-25 21:02:15.167151
++select sm.id,c.login_name as 'channel',timestamp,contents from stream_message sm join twitch_user c on c.id = sm.channel_id where sm.twitch_user_id = 1276 order by timestamp desc limit 50  
+
+# 2026-11-25 21:02:25.141000
++select sm.id,c.login_name as 'channel',timestamp,contents from stream_message sm join twitch_user c on c.id = sm.channel_id where sm.twitch_user_id = 1276 order by timestamp desc limit 100
+
+# 2026-11-25 21:03:55.237104
++\e
+
+# 2026-11-25 21:10:00.570202
++select 
++  sm.id,
++  c.login_name as 'channel',
++  timestamp,
++  contents 
++from stream_message sm 
++join twitch_user c 
++  on c.id = sm.channel_id 
++where 
++  sm.twitch_user_id 
++    = ( select id from twitch_user where login_name like '%3stan%' limit 1 ) 
++order by timestamp desc limit 100
+
+# 2026-11-25 21:10:04.137203
++select 
++  sm.id,
++  c.login_name as 'channel',
++  timestamp,
++  contents 
++from stream_message sm 
++join twitch_user c 
++  on c.id = sm.channel_id 
++where 
++  sm.twitch_user_id 
++    = ( select id from twitch_user where login_name like '%3_stan%' limit 1 ) 
++order by timestamp desc limit 100
+
+# 2026-11-25 21:10:13.966076
++select 
++  sm.id,
++  c.login_name as 'channel',
++  timestamp,
++  contents 
++from stream_message sm 
++join twitch_user c 
++  on c.id = sm.channel_id 
++where 
++  sm.twitch_user_id 
++    = ( select id from twitch_user where login_name like '%40delta%' limit 1 ) 
++order by timestamp desc limit 100
+
+# 2026-11-25 21:10:17.230123
++select 
++  sm.id,
++  c.login_name as 'channel',
++  timestamp,
++  contents 
++from stream_message sm 
++join twitch_user c 
++  on c.id = sm.channel_id 
++where 
++  sm.twitch_user_id 
++    = ( select id from twitch_user where login_name like '%40_delta%' limit 1 ) 
++order by timestamp desc limit 100
+
+# 2026-11-26 01:56:10.620409
++show columns from stream_message
+
+# 2026-11-26 01:57:58.053213
++SET @receiver_login = '<channel_login_name>';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time_top AS (
++  SELECT m.twitch_user_id, COUNT(*) AS message_count
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++  ORDER BY message_count DESC, m.twitch_user_id
++  LIMIT 100
++),
++recent_counts AS (
++  SELECT m.twitch_user_id, COUNT(*) AS message_count
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++),
++recent_top AS (
++  SELECT twitch_user_id
++  FROM recent_counts
++  ORDER BY message_count DESC, twitch_user_id
++  LIMIT 100
++)
++SELECT
++  u.display_name,
++  a.message_count AS all_time_messages,
++  COALESCE(r.message_count, 0) AS recent_messages
++FROM all_time_top a
++JOIN twitch_user u ON u.id = a.twitch_user_id
++LEFT JOIN recent_top rt ON rt.twitch_user_id = a.twitch_user_id
++LEFT JOIN recent_counts r ON r.twitch_user_id = a.twitch_user_id
++WHERE rt.twitch_user_id IS NULL
++ORDER BY a.message_count DESC;
+
+# 2026-11-26 01:57:58.741108
++\e
+
+# 2026-11-26 01:58:04.768026
++SET @receiver_login = 'fallenshadow';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time_top AS (
++  SELECT m.twitch_user_id, COUNT(*) AS message_count
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++  ORDER BY message_count DESC, m.twitch_user_id
++  LIMIT 100
++),
++recent_counts AS (
++  SELECT m.twitch_user_id, COUNT(*) AS message_count
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++),
++recent_top AS (
++  SELECT twitch_user_id
++  FROM recent_counts
++  ORDER BY message_count DESC, twitch_user_id
++  LIMIT 100
++)
++SELECT
++  u.display_name,
++  a.message_count AS all_time_messages,
++  COALESCE(r.message_count, 0) AS recent_messages
++FROM all_time_top a
++JOIN twitch_user u ON u.id = a.twitch_user_id
++LEFT JOIN recent_top rt ON rt.twitch_user_id = a.twitch_user_id
++LEFT JOIN recent_counts r ON r.twitch_user_id = a.twitch_user_id
++WHERE rt.twitch_user_id IS NULL
++ORDER BY a.message_count DESC;
+
+# 2026-11-26 01:59:38.861762
++SET @receiver_login = '<channel_login_name>';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++),
++recent AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++)
++SELECT
++  u.display_name,
++  a.rnk AS all_time_rank,
++  a.cnt AS all_time_messages,
++  r.rnk AS recent_rank,
++  COALESCE(r.cnt, 0) AS recent_messages,
++  (SELECT MIN(cnt) FROM recent WHERE rnk <= 100) AS recent_top100_cutoff
++FROM all_time a
++JOIN twitch_user u ON u.id = a.twitch_user_id
++LEFT JOIN recent r ON r.twitch_user_id = a.twitch_user_id
++WHERE a.rnk <= 100
++  AND (r.rnk IS NULL OR r.rnk > 100)
++ORDER BY a.rnk;
+
+# 2026-11-26 01:59:39.283248
++\e
+
+# 2026-11-26 01:59:49.788452
++SET @receiver_login = 'fallenshadow';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++),
++recent AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++)
++SELECT
++  u.display_name,
++  a.rnk AS all_time_rank,
++  a.cnt AS all_time_messages,
++  r.rnk AS recent_rank,
++  COALESCE(r.cnt, 0) AS recent_messages,
++  (SELECT MIN(cnt) FROM recent WHERE rnk <= 100) AS recent_top100_cutoff
++FROM all_time a
++JOIN twitch_user u ON u.id = a.twitch_user_id
++LEFT JOIN recent r ON r.twitch_user_id = a.twitch_user_id
++WHERE a.rnk <= 100
++  AND (r.rnk IS NULL OR r.rnk > 100)
++ORDER BY a.rnk;
+
+# 2026-11-26 02:01:14.613778
++SET @receiver_login = '<channel_login_name>';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++),
++recent AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++)
++SELECT
++  u.display_name,
++  a.rnk AS all_time_rank,
++  a.cnt AS all_time_messages,
++  r.rnk AS recent_rank,
++  r.cnt AS recent_messages
++FROM all_time a
++JOIN recent r ON r.twitch_user_id = a.twitch_user_id
++JOIN twitch_user u ON u.id = a.twitch_user_id
++WHERE a.rnk <= 100
++  AND r.rnk <= 100
++ORDER BY a.rnk;
+
+# 2026-11-26 02:01:15.595495
++\e
+
+# 2026-11-26 02:01:23.032452
++SET @receiver_login = 'fallenshadow';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++),
++recent AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++)
++SELECT
++  u.display_name,
++  a.rnk AS all_time_rank,
++  a.cnt AS all_time_messages,
++  r.rnk AS recent_rank,
++  r.cnt AS recent_messages
++FROM all_time a
++JOIN recent r ON r.twitch_user_id = a.twitch_user_id
++JOIN twitch_user u ON u.id = a.twitch_user_id
++WHERE a.rnk <= 100
++  AND r.rnk <= 100
++ORDER BY a.rnk;
+
+# 2026-11-26 02:01:59.695630
++select * from user_timeout
+
+# 2026-11-26 02:02:03.801598
++show columns from user_timeout
+
+# 2026-11-26 02:02:44.983789
++SET @receiver_login = '<channel_login_name>';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++),
++recent AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++)
++SELECT
++  u.display_name,
++  a.rnk AS all_time_rank,
++  a.cnt AS all_time_messages,
++  r.rnk AS recent_rank,
++  COALESCE(r.cnt, 0) AS recent_messages
++FROM all_time a
++JOIN twitch_user u ON u.id = a.twitch_user_id
++LEFT JOIN recent r ON r.twitch_user_id = a.twitch_user_id
++WHERE a.rnk <= 100
++  AND (r.rnk IS NULL OR r.rnk > 100)
++  AND NOT EXISTS (
++    SELECT 1
++    FROM user_timeout t
++    JOIN channel c ON c.id = t.channel_id
++    WHERE t.twitch_user_id = a.twitch_user_id
++      AND t.duration IS NULL
++  )
++ORDER BY a.rnk;
+
+# 2026-11-26 02:02:45.377566
++\e
+
+# 2026-11-26 02:02:50.116746
++SET @receiver_login = 'fallenshadow';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++),
++recent AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++)
++SELECT
++  u.display_name,
++  a.rnk AS all_time_rank,
++  a.cnt AS all_time_messages,
++  r.rnk AS recent_rank,
++  COALESCE(r.cnt, 0) AS recent_messages
++FROM all_time a
++JOIN twitch_user u ON u.id = a.twitch_user_id
++LEFT JOIN recent r ON r.twitch_user_id = a.twitch_user_id
++WHERE a.rnk <= 100
++  AND (r.rnk IS NULL OR r.rnk > 100)
++  AND NOT EXISTS (
++    SELECT 1
++    FROM user_timeout t
++    JOIN channel c ON c.id = t.channel_id
++    WHERE t.twitch_user_id = a.twitch_user_id
++      AND t.duration IS NULL
++  )
++ORDER BY a.rnk;
+
+# 2026-11-26 02:04:48.581697
++\e
+
+# 2026-11-26 02:04:51.307055
++SET @receiver_login = 'fallenshadow';
++SET @months = 1;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++),
++recent AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++)
++SELECT
++  u.display_name,
++  a.rnk AS all_time_rank,
++  a.cnt AS all_time_messages,
++  r.rnk AS recent_rank,
++  COALESCE(r.cnt, 0) AS recent_messages
++FROM all_time a
++JOIN twitch_user u ON u.id = a.twitch_user_id
++LEFT JOIN recent r ON r.twitch_user_id = a.twitch_user_id
++WHERE a.rnk <= 100
++  AND (r.rnk IS NULL OR r.rnk > 100)
++  AND NOT EXISTS (
++    SELECT 1
++    FROM user_timeout t
++    JOIN channel c ON c.id = t.channel_id
++    WHERE t.twitch_user_id = a.twitch_user_id
++      AND t.duration IS NULL
++  )
++ORDER BY a.rnk;
+
+# 2026-11-26 02:15:49.327118
++\e
+
+# 2026-11-26 02:15:57.645130
++SET @receiver_login = 'fallenshadow';
++SET @top_n = 1000;
++SET @drop_months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++monthly AS (
++  SELECT
++    m.twitch_user_id,
++    DATE_FORMAT(m.timestamp, '%Y-%m') AS month,
++    COUNT(*) AS cnt
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id, month
++),
++months AS (
++  SELECT month, ROW_NUMBER() OVER (ORDER BY month) AS month_idx
++  FROM (SELECT DISTINCT month FROM monthly) x
++),
++top_chatters AS (
++  SELECT twitch_user_id, month, month_idx
++  FROM (
++    SELECT
++      mo.twitch_user_id,
++      mo.month,
++      mi.month_idx,
++      RANK() OVER (PARTITION BY mo.month ORDER BY mo.cnt DESC) AS rnk
++    FROM monthly mo
++    JOIN months mi ON mi.month = mo.month
++  ) ranked
++  WHERE rnk <= @top_n
++),
++flags AS (
++  SELECT
++    t.month,
++    t.month_idx,
++    COUNT(n.twitch_user_id) = 0 AS is_dropped
++  FROM top_chatters t
++  LEFT JOIN top_chatters n
++    ON n.twitch_user_id = t.twitch_user_id
++   AND n.month_idx BETWEEN t.month_idx + 1 AND t.month_idx + @drop_months
++  GROUP BY t.twitch_user_id, t.month, t.month_idx
++)
++SELECT
++  month,
++  COUNT(*) AS top_chatters,
++  CASE
++    WHEN month_idx + @drop_months <= (SELECT MAX(month_idx) FROM months)
++    THEN SUM(is_dropped)
++  END AS dropped,
++  CASE
++    WHEN month_idx + @drop_months <= (SELECT MAX(month_idx) FROM months)
++    THEN ROUND(100 * (1 - SUM(is_dropped) / COUNT(*)), 1)
++  END AS retained_pct
++FROM flags
++GROUP BY month, month_idx
++ORDER BY month;
+
+# 2026-11-26 02:21:47.902945
++select * from stream where twitch_user_id = 1 order by start_timestamp desc limit 1 
+
+# 2026-11-26 02:21:56.346914
++select * from raid where stream_id = 1404
+
+# 2026-11-26 02:22:08.371887
++SET @receiver_login = 'fallenshadow';
++SET @top_n = 1000;
++SET @drop_months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++monthly AS (
++  SELECT
++    m.twitch_user_id,
++    DATE_FORMAT(m.timestamp, '%Y-%m') AS month,
++    COUNT(*) AS cnt
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id, month
++),
++months AS (
++  SELECT month, ROW_NUMBER() OVER (ORDER BY month) AS month_idx
++  FROM (SELECT DISTINCT month FROM monthly) x
++),
++top_chatters AS (
++  SELECT twitch_user_id, month, month_idx
++  FROM (
++    SELECT
++      mo.twitch_user_id,
++      mo.month,
++      mi.month_idx,
++      RANK() OVER (PARTITION BY mo.month ORDER BY mo.cnt DESC) AS rnk
++    FROM monthly mo
++    JOIN months mi ON mi.month = mo.month
++  ) ranked
++  WHERE rnk <= @top_n
++),
++flags AS (
++  SELECT
++    t.month,
++    t.month_idx,
++    COUNT(n.twitch_user_id) = 0 AS is_dropped
++  FROM top_chatters t
++  LEFT JOIN top_chatters n
++    ON n.twitch_user_id = t.twitch_user_id
++   AND n.month_idx BETWEEN t.month_idx + 1 AND t.month_idx + @drop_months
++  GROUP BY t.twitch_user_id, t.month, t.month_idx
++)
++SELECT
++  month,
++  COUNT(*) AS top_chatters,
++  CASE
++    WHEN month_idx + @drop_months <= (SELECT MAX(month_idx) FROM months)
++    THEN SUM(is_dropped)
++  END AS dropped,
++  CASE
++    WHEN month_idx + @drop_months <= (SELECT MAX(month_idx) FROM months)
++    THEN ROUND(100 * (1 - SUM(is_dropped) / COUNT(*)), 1)
++  END AS retained_pct
++FROM flags
++GROUP BY month, month_idx
++ORDER BY month;
+
+# 2026-11-26 02:22:09.205850
++\e
+
+# 2026-11-26 02:26:22.331029
++SET @receiver_login = 'fallenshadow';
++SET @top_n = 1000;
++SET @drop_months = 3;
++SET @start_date = '2024-09-01';
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++excluded AS (
++  SELECT id AS twitch_user_id FROM twitch_user WHERE login_name = 'streamelements'
++  UNION
++  SELECT id FROM channel
++  UNION
++  SELECT t.twitch_user_id
++  FROM user_timeout t
++  JOIN channel c ON c.id = t.channel_id
++  WHERE t.is_permanent = 1
++),
++monthly AS (
++  SELECT
++    m.twitch_user_id,
++    DATE_FORMAT(m.timestamp, '%Y-%m') AS month,
++    COUNT(DISTINCT m.stream_id) AS streams,
++    COUNT(*) AS messages
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= @start_date
++    AND m.timestamp < DATE_FORMAT(NOW(), '%Y-%m-01')
++    AND NOT EXISTS (
++      SELECT 1 FROM excluded e WHERE e.twitch_user_id = m.twitch_user_id
++    )
++  GROUP BY m.twitch_user_id, month
++),
++months AS (
++  SELECT month, ROW_NUMBER() OVER (ORDER BY month) AS month_idx
++  FROM (SELECT DISTINCT month FROM monthly) x
++),
++bounds AS (
++  SELECT MAX(month_idx) AS max_idx FROM months
++),
++activity AS (
++  SELECT
++    mo.twitch_user_id,
++    mo.month,
++    mi.month_idx,
++    ROW_NUMBER() OVER (
++      PARTITION BY mo.month
++      ORDER BY mo.streams DESC, mo.messages DESC, mo.twitch_user_id
++    ) AS rnk,
++    LEAD(mi.month_idx) OVER (
++      PARTITION BY mo.twitch_user_id
++      ORDER BY mi.month_idx
++    ) AS next_active_idx
++  FROM monthly mo
++  JOIN months mi ON mi.month = mo.month
++),
++top_chatters AS (
++  SELECT
++    twitch_user_id,
++    month,
++    month_idx,
++    next_active_idx,
++    LEAD(month_idx) OVER (
++      PARTITION BY twitch_user_id
++      ORDER BY month_idx
++    ) AS next_top_idx
++  FROM activity
++  WHERE rnk <= @top_n
++),
++flags AS (
++  SELECT
++    month,
++    month_idx,
++    (next_top_idx IS NULL OR next_top_idx > month_idx + @drop_months) AS is_dropped,
++    (next_active_idx IS NULL OR next_active_idx > month_idx + @drop_months) AS is_churned,
++    (next_top_idx IS NOT NULL AND next_top_idx > month_idx + @drop_months) AS is_returned
++  FROM top_chatters
++)
++SELECT
++  f.month,
++  COUNT(*) AS top_chatters,
++  CASE WHEN f.month_idx + @drop_months <= b.max_idx THEN SUM(f.is_dropped) END AS dropped,
++  CASE WHEN f.month_idx + @drop_months <= b.max_idx THEN SUM(f.is_churned) END AS churned,
++  CASE WHEN f.month_idx + @drop_months <= b.max_idx THEN SUM(f.is_returned) END AS returned,
++  CASE
++    WHEN f.month_idx + @drop_months <= b.max_idx
++    THEN ROUND(100 * (1 - SUM(f.is_dropped) / COUNT(*)), 1)
++  END AS retained_pct
++FROM flags f
++CROSS JOIN bounds b
++GROUP BY f.month, f.month_idx, b.max_idx
++ORDER BY f.month;
+
+# 2026-11-26 02:34:36.013888
++exit
+
+# 2026-11-26 15:48:24.724033
++\e
+
+# 2026-11-26 15:49:38.864356
++SET @receiver_login = 'fallenshadow';
++SET @months = 3;
++
++WITH channel AS (
++  SELECT id FROM twitch_user WHERE login_name = @receiver_login
++),
++all_time AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  GROUP BY m.twitch_user_id
++),
++recent AS (
++  SELECT
++    m.twitch_user_id,
++    COUNT(*) AS cnt,
++    RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
++  FROM stream_message m
++  JOIN channel c ON c.id = m.channel_id
++  WHERE m.timestamp >= NOW() - INTERVAL @months MONTH
++  GROUP BY m.twitch_user_id
++)
++SELECT
++  u.display_name,
++  a.rnk AS all_time_rank,
++  a.cnt AS all_time_messages,
++  r.rnk AS recent_rank,
++  COALESCE(r.cnt, 0) AS recent_messages
++FROM all_time a
++JOIN twitch_user u ON u.id = a.twitch_user_id
++LEFT JOIN recent r ON r.twitch_user_id = a.twitch_user_id
++WHERE a.rnk <= 100
++  AND (r.rnk IS NULL OR r.rnk > 100)
++  AND NOT EXISTS (
++    SELECT 1
++    FROM user_timeout t
++    JOIN channel c ON c.id = t.channel_id
++    WHERE t.twitch_user_id = a.twitch_user_id
++      AND t.duration IS NULL
++  )
++ORDER BY a.rnk;
+
+# 2026-11-27 00:31:21.769697
++\f GetUser sick
+
+# 2026-11-27 00:31:28.018756
++\f GetUser sosick
+
+# 2026-11-27 00:31:31.306572
++\f GetUser sickof
+
+# 2026-11-27 00:31:35.232462
++\f GetUser everything
+
+# 2026-11-27 00:31:38.529558
++\f GetUser sick
+
+# 2026-11-27 00:33:41.563848
++\f GetUser animekawaiichan 
+
+# 2026-11-27 00:34:22.444542
++\f GetUser kawaiichan 
+
+# 2026-11-27 00:34:25.230715
++\f GetUser anime 
+
+# 2026-11-27 00:35:39.300708
++select * from stream_message where twitch_user_id = 635 order by timestamp limit 50 desc
+
+# 2026-11-27 00:35:45.626570
++select * from stream_message where twitch_user_id = 635 order by timestamp desc limit 50
+
+# 2026-11-27 00:36:24.622914
++select * from stream_message where twitch_user_id = 635 order by timestamp desc
+
+# 2026-11-27 00:38:37.359591
++select * from subscription_event where subscriber_twitch_user_id = 635
+
+# 2026-11-27 00:39:00.870750
++select * from gift_sub_recipient where twitch_user_id = 635
+
+# 2026-11-27 00:39:16.981224
++select * from donation_event where id = 9945
+
+# 2026-11-27 01:19:41.462670
++exit
+
+# 2026-11-29 14:59:14.896588
++\f GetData
+
+# 2026-11-29 20:54:02.335782
++exit
+
+# 2026-11-29 23:18:07.198839
++\
+
+# 2026-11-29 23:18:09.965293
++\f GetUser jaxon9072_robloxfan
+
+# 2026-11-29 23:18:21.745002
++select * from stream_message where twitch_user_id = 92806 order by timestamp desc
+
+# 2026-11-30 02:55:04.380260
++exit
+
+# 2026-12-05 16:39:28.689966
++\f GetUser delphi
+
+# 2026-12-05 16:39:31.628396
++\f GetUser delph
+
+# 2026-12-05 16:41:03.687081
++select sum(*) from donation_event where event_type = 'streamlabs_donation' 
+
+# 2026-12-05 16:42:07.576040
++\e
+
+# 2026-12-05 16:42:13.408967
++select 
++sum(*) 
++from donation_event 
++where event_type = 'streamlabs_donation'
+
+# 2026-12-05 16:42:52.287966
++\e
+
+# 2026-12-05 16:43:09.481008
++select 
++  sum(amount) 
++from donation_event 
++where event_type = 'streamlabs_donation'
++and donator_twitch_user_id = 652
+
+# 2026-12-05 16:45:21.003022
++select 
++  * 
++from donation_event 
++where  donator_twitch_user_id = 652
+
+# 2026-12-05 18:00:25.216097
++select * from donation_event join twitch_user tu on tu.id = donator_twitch_user_id where login_name = "link"
+
+# 2026-12-05 18:00:48.781147
++update donation_event set donator_twitch_user_id = 3 where donation_event.id in (19822, 23330)
+
+# 2026-12-05 21:18:07.217545
++\f GetUser Naacho
+
+# 2026-12-06 03:37:27.988688
++exit
+
+# 2026-12-06 19:03:03.669679
++\f GetUser advent
+
+# 2026-12-06 19:03:50.930595
++select * from stream_message where twitch_user_id = 53 order by timestamp desc
+
+# 2026-12-06 19:04:51.255782
++select * from twitch_user where id = 1098
+
+# 2026-12-06 19:21:35.325905
++\e
+
+# 2026-12-06 19:22:46.284145
++select 
++  c.login_name, channel_name
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 1098
++order by amount desc
+
+# 2026-12-06 19:22:48.717077
++\e
+
+# 2026-12-06 19:22:55.449026
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 1098
++order by amount desc
+
+# 2026-12-06 19:22:59.268172
++\e
+
+# 2026-12-06 19:23:09.143155
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 1098
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:23:54.649955
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 3
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:24:00.065248
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 1
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:24:13.185092
++\f GetUser lily
+
+# 2026-12-06 19:24:20.648562
++select * from stream_message where channel_id = 
+
+# 2026-12-06 19:24:23.056953
++\f GetUser lilyhops
+
+# 2026-12-06 19:24:36.469151
++select * from stream_message where channel_id = 9381 and twitch_user_id = 2
+
+# 2026-12-06 19:24:37.610124
++select * from stream_message where channel_id = 9381 and twitch_user_id = 1
+
+# 2026-12-06 19:24:46.173304
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 1
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:24:49.069115
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 2
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:25:17.056857
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 4
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:25:25.752180
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 6969
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:25:34.429476
++\f GetUser dewd
+
+# 2026-12-06 19:25:39.773254
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 36
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:25:58.050245
++\e GetUser Brop
+
+# 2026-12-06 19:26:04.144324
++\f GetUser bropo
+
+# 2026-12-06 19:26:08.450343
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 49
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:26:21.348082
++exit
+
+# 2026-12-06 19:26:58.320055
++\f GetUser Delta
+
+# 2026-12-06 19:27:02.464819
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 110
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:27:32.487891
++\e
+
+# 2026-12-06 19:29:11.729938
++select
++  sm.timestamp as first_seen,
++  c.login_name as channel_name,
++  count(sm)
++from stream_message sm
++  join twitch_user c
++    on c.id = sm.channel_id
++group by c.id
++order by timestamp
+
+# 2026-12-06 19:29:13.559047
++\e
+
+# 2026-12-06 19:29:19.647033
++select
++  timestamp as first_seen,
++  c.login_name as channel_name,
++  count(sm)
++from stream_message sm
++  join twitch_user c
++    on c.id = sm.channel_id
++group by c.id
++order by timestamp
+
+# 2026-12-06 19:29:21.742921
++\e
+
+# 2026-12-06 19:29:28.826998
++select
++  timestamp as first_seen,
++  c.login_name as channel_name,
++  count(sm)
++from stream_message as sm
++  join twitch_user c
++    on c.id = sm.channel_id
++group by c.id
++order by timestamp
+
+# 2026-12-06 19:29:32.318925
++\e
+
+# 2026-12-06 19:29:50.010922
++select
++  sm.timestamp as first_seen,
++  c.login_name as channel_name,
++  count(sm.id)
++from stream_message as sm
++  join twitch_user c
++    on c.id = sm.channel_id
++group by c.id
++order by timestamp
+
+# 2026-12-06 19:29:52.260017
++\e
+
+# 2026-12-06 19:36:43.639867
++select
++  min(sm.timestamp) as first_seen,
++  c.login_name as channel_name,
++  count(*) as message_count
++from stream_message as sm
++  join twitch_user as c
++    on c.id = sm.channel_id
++group by c.id, c.login_name
++order by first_seen;
+
+# 2026-12-06 19:41:36.528073
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = 110
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:41:42.165892
++\e
+
+# 2026-12-06 19:42:11.640955
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%40_delta%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:42:23.171999
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%bopo%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:42:26.397158
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%bropo%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:42:42.839198
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%chrisp%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:42:47.648211
++\f GetUser chris
+
+# 2026-12-06 19:42:51.038982
++\f GetUser chrispy
+
+# 2026-12-06 19:42:59.214031
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%chrispysec%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:45:02.070370
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%kiri%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:45:41.639960
++\f GetData
+
+# 2026-12-06 19:49:12.542067
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%learningmy%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:49:18.684200
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%learningmyabcs%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 19:50:09.706199
++select 
++  c.login_name channel_name,
++  count(sm.id) amount
++from stream_message sm
++  join twitch_user c 
++  on c.id = sm.channel_id
++where sm.twitch_user_id = (
++  select id from twitch_user 
++  where login_name like "%linkthedot%"
++  limit 1
++)
++group by channel_name
++order by amount desc
+
+# 2026-12-06 21:35:33.365651
++exit
+
+# 2026-12-07 20:57:42.571958
++select * from stream where title like "%gta%"
+
+# 2026-12-07 20:57:55.375606
++select * from twitch_user where id = 41611
+
+# 2026-12-07 20:59:31.519894
++select * from stream where id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448)
++
+
+# 2026-12-07 20:59:53.434704
++select * from stream_message where stream_id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448) and contents like "%hair%"
+
+# 2026-12-07 21:00:23.039782
++select stream_id,timestamp,contents from stream_message where stream_id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448) and contents like "%hair%"
+
+# 2026-12-07 21:01:10.996691
++select stream_id,timestamp,contents from stream_message where stream_id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448) and contents like "%do you need more blood you can have %"
+
+# 2026-12-07 21:02:21.544853
++select stream_id,timestamp,tu.login_name,contents from stream_message sm join twitch_user tu on tu.id = sm.twitch_user_id where stream_id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448) and contents like "%hair%"
+
+# 2026-12-07 21:03:05.305492
++select stream_id,timestamp,tu.login_name,contents from stream_message sm join twitch_user tu on tu.id = sm.twitch_user_id where stream_id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448) and contents like "%@LinkTheDot Fair%"
+
+# 2026-12-07 21:03:36.488888
++select stream_id,timestamp,tu.login_name,contents from stream_message sm join twitch_user tu on tu.id = sm.twitch_user_id where stream_id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448) and contents like "%hair%"
+
+# 2026-12-07 21:03:42.637651
++select stream_id,timestamp,tu.login_name,contents from stream_message sm join twitch_user tu on tu.id = sm.twitch_user_id where stream_id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448) and contents like "%ask him veterans discount for ar15 semiauto rifle%"
+
+# 2026-12-07 21:04:57.650750
++select stream_id,timestamp,tu.login_name,contents from stream_message sm join twitch_user tu on tu.id = sm.twitch_user_id where stream_id in (1388, 1393, 1395, 1404, 1410, 1414, 1436, 1448) and contents like "%Two star yelp review gun store, won't let me buy clothes%"
+
+# 2026-12-08 00:56:55.778516
++exit
+
+# 2026-12-08 13:32:59.364720
++select count(*) from stream_message where timestamp > "2026-01-01 00:00:00" and twitch_user_id = 3
+
+# 2026-12-08 13:33:10.865435
++select count(*) as messages from stream_message where timestamp > "2026-01-01 00:00:00" and twitch_user_id = 3
+
+# 2026-12-08 13:33:59.046293
++select count(*) as messages from stream_message where timestamp > "2026-01-01 00:00:00" and twitch_user_id = 3 and channel_id in (1, 2)
+
+# 2026-12-08 13:35:19.954881
++exit
+
+# 2026-12-08 21:53:05.619963
++select RANK() over (order by amount) as rank, tu.login_name as name, count(stream_message.id) as amount from stream_message join twitch_user tu on tu.id = stream_message.twitch_user_id where twitch_user_id = 1 group by name  
+
+# 2026-12-08 21:53:06.984563
++\e
+
+# 2026-12-08 21:53:33.999046
++select 
++  RANK() over (order by amount desc) as rank, 
++  tu.login_name as name, 
++  count(stream_message.id) as amount 
++from stream_message 
++  join twitch_user tu 
++    on tu.id = stream_message.twitch_user_id 
++where twitch_user_id = 1 
++group by name
++order by rank desc
+
+# 2026-12-08 21:53:38.103405
++\e
+
+# 2026-12-08 21:54:11.807131
++SELECT
++    RANK() OVER (ORDER BY COUNT(sm.id) DESC) AS message_rank,
++    tu.login_name AS name,
++    COUNT(sm.id) AS amount
++FROM stream_message sm
++JOIN twitch_user tu ON tu.id = sm.twitch_user_id
++GROUP BY tu.id, tu.login_name
++ORDER BY message_rank;
+
+# 2026-12-08 22:22:58.458598
++\e
+
+# 2026-12-08 22:23:28.320975
++SELECT
++    RANK() OVER (ORDER BY COUNT(sm.id) DESC) AS message_rank,
++    tu.login_name AS name,
++    COUNT(sm.id) AS amount
++FROM stream_message sm
++JOIN twitch_user tu ON tu.id = sm.twitch_user_id
++WHERE channel_id = 1
++AND timestamp = "2026"
++GROUP BY tu.id, tu.login_name
++ORDER BY message_rank;
+
+# 2026-12-08 22:24:14.135954
++SELECT
++    RANK() OVER (ORDER BY COUNT(sm.id) DESC) AS message_rank,
++    tu.login_name AS name,
++    COUNT(sm.id) AS amount
++FROM stream_message sm
++JOIN twitch_user tu ON tu.id = sm.twitch_user_id
++WHERE channel_id = 1
++AND YEAR(timestamp) = "2026"
++GROUP BY tu.id, tu.login_name
++ORDER BY message_rank;
+
+# 2026-12-08 22:27:35.074106
++SELECT
++    RANK() OVER (ORDER BY COUNT(sm.id) DESC) AS message_rank,
++    tu.login_name AS name,
++    COUNT(sm.id) AS amount
++FROM stream_message sm
++JOIN twitch_user tu ON tu.id = sm.twitch_user_id
++WHERE channel_id = 1
++AND YEAR(timestamp) = "2025"
++GROUP BY tu.id, tu.login_name
++ORDER BY message_rank;
+
+# 2026-12-08 22:31:20.050894
++\e
+
+# 2026-12-08 22:32:11.638993
++SELECT
++    RANK() OVER (ORDER BY COUNT(sm.id) / COUNT(DISTINCT sm.stream_id) DESC) AS message_rank,
++    tu.login_name AS name,
++    COUNT(sm.id) / COUNT(DISTINCT sm.stream_id) AS average
++FROM stream_message sm
++JOIN twitch_user tu ON tu.id = sm.twitch_user_id
++WHERE channel_id = 1
++AND YEAR(timestamp) = "2025"
++GROUP BY tu.id, tu.login_name
++ORDER BY message_rank;
+
+# 2026-12-08 22:32:28.201138
++SELECT
++    RANK() OVER (ORDER BY COUNT(sm.id) / COUNT(DISTINCT sm.stream_id) DESC) AS message_rank,
++    tu.login_name AS name,
++    COUNT(sm.id) / COUNT(DISTINCT sm.stream_id) AS average
++FROM stream_message sm
++JOIN twitch_user tu ON tu.id = sm.twitch_user_id
++WHERE channel_id = 1
++AND YEAR(timestamp) = "2026"
++GROUP BY tu.id, tu.login_name
++ORDER BY message_rank;
+
+# 2026-12-08 22:38:33.678192
++SELECT
++    RANK() OVER (ORDER BY COUNT(sm.id) / COUNT(DISTINCT sm.stream_id) DESC) AS message_rank,
++    tu.login_name AS name,
++    ROUND(COUNT(sm.id) / COUNT(DISTINCT sm.stream_id)) AS average
++FROM stream_message sm
++JOIN twitch_user tu ON tu.id = sm.twitch_user_id
++WHERE channel_id = 1
++AND YEAR(timestamp) = "2025"
++GROUP BY tu.id, tu.login_name
++ORDER BY message_rank;
+
+# 2026-12-08 22:38:38.288782
++SELECT
++    RANK() OVER (ORDER BY COUNT(sm.id) / COUNT(DISTINCT sm.stream_id) DESC) AS message_rank,
++    tu.login_name AS name,
++    ROUND(COUNT(sm.id) / COUNT(DISTINCT sm.stream_id)) AS average
++FROM stream_message sm
++JOIN twitch_user tu ON tu.id = sm.twitch_user_id
++WHERE channel_id = 1
++AND YEAR(timestamp) = "2026"
++GROUP BY tu.id, tu.login_name
++ORDER BY message_rank;
+
+# 2026-12-09 03:14:02.969615
++exit
+
+# 2026-12-12 04:19:34.911762
++\f GetUser anpan
+
+# 2026-12-12 04:19:48.962500
++select * from stream_message where twitch_user_id = 22590 order by timestamp desc
+
+# 2026-12-12 04:22:00.789705
++exit
+
+# 2026-12-13 17:23:20.777898
++select * from stream 
+
+# 2026-12-13 17:23:38.549807
++select * from stream_message where stream_id = 1478 and contents like '%faction%'
+
+# 2026-12-13 17:23:48.568650
++select * from twitch_user where if = 58238
+
+# 2026-12-13 17:23:51.164736
++select * from twitch_user where id = 58238
+
+# 2026-12-13 17:24:49.831668
++select * from stream_message join twitch_user on twitch_user.id = stream_message.twitch_user_id where stream_id = 1478 and contents like 'shondo factions'\G
+
+# 2026-12-13 19:40:01.094474
++select count(*) from stream where title like '%hi i\'m shondo%'
+
+# 2026-12-13 23:49:37.783836
++select * from donation_event where donator_twitch_user_id = 3
+
+# 2026-12-13 23:49:57.889816
++select * from twitch_user where login_name = 'Link'
+
+# 2026-12-13 23:50:07.845659
++select * from donation_event where donator_twitch_user_id = 87894
+
+# 2026-12-14 03:53:22.552253
++exit
+
+# 2026-12-14 20:52:41.367948
++\f GetUser bacon
+
+# 2026-12-14 20:52:50.463673
++\f GetUser bacon_bits
+
+# 2026-12-14 20:53:03.561056
++select id,timestamp from stream_message where twitch_user_id = 78
+
+# 2026-12-14 20:53:50.191145
++select id, timestamp, contents from stream_message where twitch_user_id = 78 order by timestamp desc
+
+# 2026-12-14 20:54:11.172854
++select id, timestamp, contents from stream_message where twitch_user_id = 78 and channel_id in (1,2) order by timestamp desc 
+
+# 2026-12-15 01:19:38.879242
++exit

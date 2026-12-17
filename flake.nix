@@ -30,15 +30,15 @@
       # old versions from the npm registry before nixpkgs' pin catches up.
       claudeCodeBinOverlay = (final: prev:
         let
-          version = "2.1.214";
+          version = "2.1.319";
           platformAttrs = {
             "x86_64-linux" = {
               key = "linux-x64";
-              hash = "sha256-PAKRNvfIH1TtSjjp1S5lWq1TZDPbveUFGcjDG7ZGrRQ=";
+              hash = "sha256-2rr+yCyhMZ+kPYvjahD8YbHRGCHLmK1d8ErZXhmbju0=";
             };
             "aarch64-darwin" = {
               key = "darwin-arm64";
-              hash = "sha256-WXlt0Y6dd/ElbzZ9ttKM5L2c1ZaOQCrToyeqw2q8bew=";
+              hash = "sha256-H1NYfpLe6OCJ+jSRiKTNpk+jSs5uewyi7ieN2qPMLr0=";
             };
           };
           system = prev.stdenv.hostPlatform.system;
