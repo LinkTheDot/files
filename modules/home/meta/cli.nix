@@ -36,6 +36,7 @@
     htop
     imagemagick
     jq
+    just
     k9s
     kubectl
     kubectx
